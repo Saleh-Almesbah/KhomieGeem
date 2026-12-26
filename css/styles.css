@@ -113,7 +113,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round
   display: flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s3);
   border-radius: 8px; font-weight: 600; color: var(--wool-dim); background: #0003;
 }
-.first-pick span::before { content: ""; width: 16px; height: 16px; rotate: 45deg; border: 3px solid currentColor; margin: 0 var(--s1); }
+.first-pick span::before { content: ""; flex: none; width: 16px; height: 16px; rotate: 45deg; border: 3px solid currentColor; margin: 0 var(--s1); }
 .first-pick input:checked + span { background: var(--team); color: var(--ink); }
 .first-pick input:checked + span::before { background: currentColor; }
 .first-pick input:focus-visible + span { outline: 4px solid var(--wool); outline-offset: 2px; }
@@ -132,7 +132,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round
 }
 .score-name { grid-area: name; font: 400 clamp(1.15rem, 3.8vmin, 2.8rem)/1.15 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: .1em; }
 .score-pts { grid-area: pts; font: 400 clamp(1.7rem, 6.6vmin, 5rem)/1 var(--display); font-variant-numeric: tabular-nums; padding-top: .12em; }
-.score-turn { grid-area: turn; font-weight: 600; font-size: clamp(.8rem, 1.9vmin, 1.4rem); line-height: 1.2; visibility: hidden; }
+.score-turn { grid-area: turn; font-weight: 600; font-size: clamp(.8rem, 2.3vmin, 1.8rem); line-height: 1.2; visibility: hidden; }
 .score.on { background: var(--team); color: var(--ink); }
 .score.on .score-turn { visibility: visible; }
 .score.bump .score-pts { animation: bump .5s var(--snap); }
@@ -244,7 +244,8 @@ dialog p { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--s5); }
   .team-card { padding: var(--s3); gap: var(--s1); }
   .team-card input[type="text"] { height: 48px; font-size: 1.5rem; }
   .team-card > label { white-space: nowrap; }
-  .first-pick span { padding: 0 var(--s1); white-space: nowrap; font-size: .95rem; }
+  .first-pick span { padding: 0 var(--s1); gap: 2px; white-space: nowrap; font-size: .85rem; }
+  .first-pick span::before { width: 13px; height: 13px; }
   .setup-form .start { min-height: 54px; }
   .screen { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
   .question { padding-top: 0; }
