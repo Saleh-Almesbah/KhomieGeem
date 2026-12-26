@@ -31,7 +31,7 @@ window.QUESTION_BANKS.videogames = [
   {id:"vg-e-026", difficulty:"easy", question:"Which series is about hooded killers fighting the Templars through history?", answer:"Assassin's Creed", accept:[], flagged:false},
   {id:"vg-e-027", difficulty:"easy", question:"In Call of Duty, which co-op mode has you surviving rounds of the undead?", answer:"Zombies", accept:[], flagged:false},
   {id:"vg-e-028", difficulty:"easy", question:"In Mario Kart, what color is the shell that hunts down first place?", answer:"Blue", accept:["Spiny Shell"], flagged:false},
-  {id:"vg-e-029", difficulty:"easy", question:"Monster hunter Geralt of Rivia stars in which game series?", answer:"The Witcher", accept:[], flagged:false},
+  {id:"vg-e-029", difficulty:"easy", question:"The white-haired swordsman Geralt of Rivia stars in which game series?", answer:"The Witcher", accept:[], flagged:false},
   {id:"vg-e-030", difficulty:"easy", question:"What do trainers throw to catch a Pokémon?", answer:"A Poké Ball", accept:[], flagged:false},
   {id:"vg-e-031", difficulty:"easy", question:"In gaming, what does NPC stand for?", answer:"Non-player character", accept:["Non-playable character"], flagged:false},
   {id:"vg-e-032", difficulty:"easy", question:"In gaming, what does RPG stand for?", answer:"Role-playing game", accept:[], flagged:false},
