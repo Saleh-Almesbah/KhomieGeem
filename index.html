@@ -27,6 +27,7 @@
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
   <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M12 3.5v10M7 8.5h10M7 19.5h10"/></symbol>
   <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/></symbol>
 </svg>
 
@@ -66,6 +67,7 @@
         <div class="tools">
           <button class="tool" type="button" data-action="mute"></button>
           <button class="tool" type="button" data-action="fullscreen" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
+          <button class="tool" type="button" data-action="adjust" aria-label="Fix scores"><svg><use href="#i-adjust"/></svg></button>
           <button class="tool" type="button" data-action="quit" aria-label="End this game"><svg><use href="#i-exit"/></svg></button>
         </div>
       </div>
@@ -100,13 +102,33 @@
       <div class="final" data-team="1"><span class="score-name"></span><span class="score-pts"></span></div>
     </div>
     <div class="sadu" data-sadu="results"></div>
-    <button class="btn btn-dark" type="button" data-action="replay">Play again</button>
+    <div class="results-row">
+      <button class="btn btn-dark" type="button" data-action="replay">Play again</button>
+      <button class="btn btn-dark" type="button" data-action="adjust">Fix scores</button>
+    </div>
   </section>
 </main>
 
 <dialog id="dialog">
   <p id="dialog-text"></p>
   <div class="dialog-row" id="dialog-row"></div>
+</dialog>
+
+<dialog id="fix" aria-labelledby="fix-title">
+  <p id="fix-title">Fix scores</p>
+  <div class="fix-team" data-team="0">
+    <span class="score-name"></span>
+    <button class="btn btn-team" type="button" data-fix="-1"></button>
+    <output class="score-pts"></output>
+    <button class="btn btn-team" type="button" data-fix="1"></button>
+  </div>
+  <div class="fix-team" data-team="1">
+    <span class="score-name"></span>
+    <button class="btn btn-team" type="button" data-fix="-1"></button>
+    <output class="score-pts"></output>
+    <button class="btn btn-team" type="button" data-fix="1"></button>
+  </div>
+  <button class="btn btn-accent" type="button" id="fix-done"><span class="btn-label">Done</span></button>
 </dialog>
 
 <script src="data/questions.videogames.js"></script>

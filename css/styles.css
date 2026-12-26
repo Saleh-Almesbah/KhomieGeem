@@ -208,13 +208,25 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round
 .final .score-pts { font-size: clamp(3rem, 14vmin, 8rem); }
 .final > span { grid-area: auto; }
 .results .sadu { width: 100%; height: clamp(18px, 5vh, 54px); }
-.results .btn { min-width: min(100%, 20rem); }
+.results-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); width: 100%; }
+.results-row .btn { flex: 0 1 20rem; }
 
 /* ---------- Dialog ---------- */
 dialog { width: min(92vw, 34rem); border: 0; border-radius: 18px; padding: var(--s5); background: var(--tile-1); color: var(--wool); }
 dialog::backdrop { background: #0f0408cc; }
 dialog p { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--s5); }
+.fix-team { display: grid; grid-template-columns: 1fr minmax(5.5rem, auto) 1fr; align-items: center; gap: var(--s1) var(--s3); margin-bottom: var(--s4); color: var(--team); }
+.fix-team .score-name, .fix-team .score-pts { grid-area: auto; }
+.fix-team .score-name { grid-column: 1 / -1; }
+.fix-team .score-pts { text-align: center; font-size: 2.6rem; }
+#fix { background: var(--stage); max-height: calc(100dvh - 12px); }
+#fix-done { width: 100%; }
 .dialog-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s3); }
+
+@media (orientation: portrait) and (max-width: 400px) {
+  .wordmark.small { font-size: 6.8vw; }
+  .board .tools { gap: var(--s1); }
+}
 
 /* ---------- Landscape: phone on its side, laptop, TV ---------- */
 @media (orientation: landscape) {
@@ -250,6 +262,8 @@ dialog p { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--s5); }
   .screen { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
   .question { padding-top: 0; }
   .board-mid .wordmark { display: none; }
+  .board .tools { gap: 2px; }
+  .results-row { flex-wrap: nowrap; }
   .score { padding: 2px var(--s3); }
   .score-pts { font-size: 2.2rem; }
   .score-name { font-size: 1.3rem; line-height: 1; }
@@ -257,6 +271,10 @@ dialog p { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--s5); }
   .stage { padding-block: var(--s2); gap: var(--s2); }
   .controls .btn { min-height: 54px; }
   .answer { padding-block: var(--s1) var(--s2); }
+  dialog { padding: var(--s3) var(--s4); }
+  #fix > p { margin-bottom: var(--s1); }
+  #fix .btn { min-height: 52px; }
+  .fix-team { margin-bottom: var(--s2); }
 }
 
 @media (orientation: landscape) and (min-width: 1200px) and (min-height: 650px) {
@@ -268,7 +286,7 @@ dialog p { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--s5); }
   .setup-form .start { min-height: 5.4vw; }
   .tool { width: 56px; height: 56px; padding: 13px; }
   .board .tool { width: 44px; height: 44px; padding: 10px; }
-  .results .btn { min-height: 110px; min-width: 26vw; }
+  .results-row .btn { min-height: 110px; flex-basis: 26vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

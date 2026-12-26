@@ -6,6 +6,7 @@
   const STEAL_FACTOR = 1;        // 1 = a steal is worth full points, 0.5 = half
   const SKIP_FLAGGED = true;     // true = questions with flagged:true never appear in a game
   const POINTS = { easy: 100, medium: 200, hard: 300 };
+  const SCORE_STEP = 100;        // how much each tap adds or removes in Fix scores
   const PER_DIFFICULTY = 2;      // tiles per difficulty, per topic
   const TOPICS = [
     { key: "videogames", label: "Video Games" },
@@ -61,7 +62,7 @@
   }
 
   const Game = {
-    TOPICS, state: null,
+    TOPICS, SCORE_STEP, state: null,
 
     start(names, first) {
       const used = read(USED_KEY, {});
@@ -109,6 +110,9 @@
       s.phase = s.tiles.every((t) => t.done) ? "results" : "board";
       this.save();
     },
+
+    /* Manual correction by the host. direction is 1 or -1. */
+    adjust(team, direction) { this.state.teams[team].score += direction * SCORE_STEP; this.save(); },
 
     winner() {
       const [a, b] = this.state.teams.map((t) => t.score);

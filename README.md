@@ -17,6 +17,7 @@ It is plain HTML, CSS and JavaScript with no build step. Open the live URL, or d
 - Tap **Reveal answer**, then **got it** or **Missed**. A miss offers the question to the other team.
 - To keep the answer off the TV during a steal, tap **Missed, offer steal** *before* revealing.
 - The other team always picks next, whoever scored.
+- Wrong button? Tap the plus/minus icon on the board (or **Fix scores** at the end) to add or remove points.
 - The game saves after every tap, so a refresh or a locked phone picks up where you left off.
 
 ## Edit the questions
@@ -41,6 +42,7 @@ The settings are at the top of `js/game.js`:
 | Setting | Meaning |
 | --- | --- |
 | `STEAL_FACTOR` | `1` gives full points for a steal, `0.5` gives half |
+| `SCORE_STEP` | Points added or removed per tap in Fix scores |
 | `SKIP_FLAGGED` | `false` lets flagged questions appear |
 | `POINTS` | Points for each difficulty |
 

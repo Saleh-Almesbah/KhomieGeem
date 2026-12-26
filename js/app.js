@@ -220,6 +220,29 @@
     d.showModal();
   }
 
+  /* ---------- Fix scores ---------- */
+  function drawFix() {
+    Game.state.teams.forEach((t, i) => {
+      const row = document.querySelector('.fix-team[data-team="' + i + '"]');
+      row.querySelector(".score-name").textContent = t.name;
+      row.querySelector(".score-pts").textContent = t.score;
+      row.querySelectorAll("[data-fix]").forEach((b) => {
+        const plus = b.dataset.fix === "1";
+        b.replaceChildren(el("span", "btn-label", (plus ? "+" : "−") + Game.SCORE_STEP));
+        b.setAttribute("aria-label", (plus ? "Add " : "Remove ") + Game.SCORE_STEP + (plus ? " to " : " from ") + t.name);
+      });
+    });
+  }
+  $("fix").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fix]");
+    if (!b) return;
+    Game.adjust(Number(b.closest("[data-team]").dataset.team), Number(b.dataset.fix));
+    Sfx.play("select");
+    b.parentElement.querySelector(".score-pts").textContent = Game.state.teams[b.closest("[data-team]").dataset.team].score;
+  });
+  $("fix-done").addEventListener("click", () => $("fix").close());
+  $("fix").addEventListener("close", render);
+
   /* ---------- Fullscreen, mute, wake lock ---------- */
   function fullscreen() {
     const root = document.documentElement;
@@ -250,6 +273,7 @@
   const actions = {
     mute() { Sfx.toggle(); drawMute(); },
     fullscreen,
+    adjust() { drawFix(); $("fix").showModal(); },
     replay: toSetup,
     quit() { ask("End this game? The scores will be lost.", [["Keep playing", "btn-quiet"], ["End game", "btn-accent", toSetup]]); }
   };
