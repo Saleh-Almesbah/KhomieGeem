@@ -38,7 +38,7 @@
   }
 
   /* Pick unused questions. When a topic runs too low at one difficulty, forget
-     that difficulty's history and top up from whatever was played longest ago. */
+     the older half of that difficulty's history and top up from it. */
   function draw(topic, level, used) {
     const pool = (banks[topic] || []).filter((q) => q.difficulty === level && !(SKIP_FLAGGED && q.flagged));
     if (pool.length < PER_DIFFICULTY) throw new Error("Not enough " + level + " questions in " + topic);
@@ -48,8 +48,8 @@
       const played = history.map((id) => pool.find((q) => q.id === id)).filter(Boolean);
       const oldest = played.slice(0, Math.max(PER_DIFFICULTY, Math.ceil(played.length / 2)));
       picks = picks.concat(shuffle(oldest).slice(0, PER_DIFFICULTY - picks.length));
-      const ids = pool.map((q) => q.id);
-      used[topic] = history.filter((id) => !ids.includes(id));
+      const forget = oldest.map((q) => q.id);
+      used[topic] = history.filter((id) => !forget.includes(id));
     }
     return picks;
   }
