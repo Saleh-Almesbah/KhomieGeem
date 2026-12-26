@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KhomieGeem</title>
+<meta name="description" content="A two-team trivia night, hosted from your phone and played on the TV.">
+<meta name="theme-color" content="#1f0a12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KhomieGeem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Icons, referenced with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/></symbol>
+</svg>
+
+<main>
+  <!-- Setup -->
+  <section class="screen setup" id="screen-setup" hidden>
+    <div class="setup-title">
+      <h1 class="wordmark">KhomieGeem</h1>
+      <p class="setup-line">Two teams, six topics, thirty-six questions.</p>
+      <div class="sadu" data-sadu="setup" aria-hidden="true"></div>
+    </div>
+    <form class="setup-form" id="setup-form" autocomplete="off">
+      <fieldset class="team-card" data-team="0">
+        <label for="name-0">Team 1 name</label>
+        <input id="name-0" type="text" maxlength="16" placeholder="Team 1" enterkeyhint="next">
+        <label class="first-pick"><input type="radio" name="first" value="0" checked><span>Picks first</span></label>
+      </fieldset>
+      <fieldset class="team-card" data-team="1">
+        <label for="name-1">Team 2 name</label>
+        <input id="name-1" type="text" maxlength="16" placeholder="Team 2" enterkeyhint="done">
+        <label class="first-pick"><input type="radio" name="first" value="1"><span>Picks first</span></label>
+      </fieldset>
+      <button class="btn btn-accent start" type="submit">Start the game</button>
+    </form>
+    <div class="tools corner">
+      <button class="tool" type="button" data-action="mute"></button>
+      <button class="tool" type="button" data-action="fullscreen" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Board -->
+  <section class="screen board" id="screen-board" hidden>
+    <header class="scorebar">
+      <div class="score" data-team="0"><span class="score-name"></span><span class="score-pts"></span><span class="score-turn">Pick a tile</span></div>
+      <div class="board-mid">
+        <span class="wordmark small">KhomieGeem</span>
+        <div class="tools">
+          <button class="tool" type="button" data-action="mute"></button>
+          <button class="tool" type="button" data-action="fullscreen" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
+          <button class="tool" type="button" data-action="quit" aria-label="End this game"><svg><use href="#i-exit"/></svg></button>
+        </div>
+      </div>
+      <div class="score" data-team="1"><span class="score-name"></span><span class="score-pts"></span><span class="score-turn">Pick a tile</span></div>
+    </header>
+    <div class="sadu" data-sadu="board"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- Question -->
+  <section class="screen question" id="screen-question" hidden>
+    <header class="turnband" id="turnband">
+      <h2 id="turn-text"></h2>
+      <p><span id="q-topic"></span> <b id="q-points"></b></p>
+    </header>
+    <div class="stage" id="stage">
+      <span class="letter" lang="ar" aria-hidden="true">س</span>
+      <div class="fitbox"><p class="q-text" id="q-text"></p></div>
+      <div class="answer" id="answer" aria-live="polite" hidden>
+        <div class="fitbox"><p class="a-text" id="a-text"></p></div>
+        <p class="accept" id="accept"></p>
+      </div>
+    </div>
+    <footer class="controls" id="controls"></footer>
+  </section>
+
+  <!-- Results -->
+  <section class="screen results" id="screen-results" hidden>
+    <h2 class="winner" id="winner"></h2>
+    <div class="finals">
+      <div class="final" data-team="0"><span class="score-name"></span><span class="score-pts"></span></div>
+      <div class="final" data-team="1"><span class="score-name"></span><span class="score-pts"></span></div>
+    </div>
+    <div class="sadu" data-sadu="results"></div>
+    <button class="btn btn-dark" type="button" data-action="replay">Play again</button>
+  </section>
+</main>
+
+<dialog id="dialog">
+  <p id="dialog-text"></p>
+  <div class="dialog-row" id="dialog-row"></div>
+</dialog>
+
+<script src="data/questions.videogames.js"></script>
+<script src="data/questions.movies.js"></script>
+<script src="data/questions.common.js"></script>
+<script src="data/questions.kuwait.js"></script>
+<script src="data/questions.mcu.js"></script>
+<script src="data/questions.anime.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
