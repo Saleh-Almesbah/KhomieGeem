@@ -11,7 +11,7 @@
     { key: "videogames", label: "Video Games" },
     { key: "movies", label: "Movies" },
     { key: "common", label: "Common Knowledge" },
-    { key: "kuwait", label: "Kuwait" },
+    { key: "cars", label: "Cars" },
     { key: "mcu", label: "MCU" },
     { key: "anime", label: "Anime & Manga" }
   ];
